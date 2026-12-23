@@ -217,7 +217,7 @@ export default function FoundryPage() {
                     transition={{ duration: 0.7 }}
                     className="text-5xl md:text-6xl font-bold text-slate-800 mb-6 leading-tight"
                 >
-                    The <span className="text-teal-600">Foundry</span>
+                    The <span className="text-teal-600">Foundry</span> Fun
                 </motion.h1>
 
                 <motion.p
@@ -282,8 +282,8 @@ export default function FoundryPage() {
                                         key={folder}
                                         onClick={() => setSelectedFolder(folder)}
                                         className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${isActive
-                                                ? "bg-teal-600 text-amber-50 shadow-sm"
-                                                : "bg-amber-50 text-slate-700 hover:bg-amber-100 border border-amber-400/30"
+                                            ? "bg-teal-600 text-amber-50 shadow-sm"
+                                            : "bg-amber-50 text-slate-700 hover:bg-amber-100 border border-amber-400/30"
                                             }`}
                                     >
                                         {folder}
@@ -292,6 +292,59 @@ export default function FoundryPage() {
                             })}
                         </div>
                     )}
+                </div>
+            </section>
+
+            {/* Quick Instructions Block */}
+            <section className="px-6 py-10 bg-amber-50/60 border-b border-amber-400/20">
+                <div className="max-w-5xl mx-auto">
+                    <Card className="rounded-2xl shadow-sm bg-white border-amber-400/30">
+                        <CardContent className="p-6 md:p-8">
+                            <div className="flex items-center gap-3 mb-4">
+                                <div className="p-2 rounded-lg bg-amber-50 text-teal-600 shrink-0">
+                                    <Terminal className="w-5 h-5" />
+                                </div>
+                                <h2 className="text-xl font-bold text-slate-800">
+                                    How to Add a Macro to Your Hotbar
+                                </h2>
+                            </div>
+
+                            <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-slate-700">
+                                <li className="flex gap-3 p-3 rounded-xl bg-amber-50/50 border border-amber-400/20">
+                                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-teal-600 text-amber-50 font-bold text-xs shrink-0">
+                                        1
+                                    </span>
+                                    <span>
+                                        Hit <strong>Copy Script</strong> on any macro card below.
+                                    </span>
+                                </li>
+                                <li className="flex gap-3 p-3 rounded-xl bg-amber-50/50 border border-amber-400/20">
+                                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-teal-600 text-amber-50 font-bold text-xs shrink-0">
+                                        2
+                                    </span>
+                                    <span>
+                                        In Foundry VTT, click an empty slot on your bottom <strong>Macro Hotbar</strong>.
+                                    </span>
+                                </li>
+                                <li className="flex gap-3 p-3 rounded-xl bg-amber-50/50 border border-amber-400/20">
+                                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-teal-600 text-amber-50 font-bold text-xs shrink-0">
+                                        3
+                                    </span>
+                                    <span>
+                                        Give it a name and change the <strong>Type</strong> dropdown to <strong>Script</strong>.
+                                    </span>
+                                </li>
+                                <li className="flex gap-3 p-3 rounded-xl bg-amber-50/50 border border-amber-400/20">
+                                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-teal-600 text-amber-50 font-bold text-xs shrink-0">
+                                        4
+                                    </span>
+                                    <span>
+                                        Paste the code into the <strong>Command</strong> box and click <strong>Save Macro</strong>.
+                                    </span>
+                                </li>
+                            </ol>
+                        </CardContent>
+                    </Card>
                 </div>
             </section>
 
@@ -353,8 +406,8 @@ export default function FoundryPage() {
                                     >
                                         <Card
                                             className={`rounded-2xl shadow-md bg-white overflow-hidden transition-all duration-500 ${isHighlighted
-                                                    ? "ring-4 ring-teal-500/60 border-teal-500"
-                                                    : "border-amber-400/20"
+                                                ? "ring-4 ring-teal-500/60 border-teal-500"
+                                                : "border-amber-400/20"
                                                 }`}
                                         >
                                             {/* Card Header */}
@@ -404,8 +457,8 @@ export default function FoundryPage() {
                                                     <Button
                                                         onClick={() => handleCopy(macro.path, macro.content)}
                                                         className={`rounded-xl px-4 py-2 text-sm font-medium transition-all ${isCopied
-                                                                ? "bg-emerald-600 hover:bg-emerald-600 text-white"
-                                                                : "bg-teal-600 hover:bg-orange-500 text-amber-50"
+                                                            ? "bg-emerald-600 hover:bg-emerald-600 text-white"
+                                                            : "bg-teal-600 hover:bg-orange-500 text-amber-50"
                                                             }`}
                                                     >
                                                         {isCopied ? (
