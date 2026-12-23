@@ -14,6 +14,7 @@ import {
     ExternalLink,
     AlertCircle,
     Terminal,
+    Link2,
 } from "lucide-react";
 
 const REPO_OWNER = "AutoDave91";
@@ -29,6 +30,15 @@ function getExt(filename) {
     return idx !== -1 ? filename.slice(idx).toLowerCase() : "";
 }
 
+function slugify(filename) {
+    const withoutExt = filename.replace(/\.[^/.]+$/, "");
+    return withoutExt
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+}
+
 export default function FoundryPage() {
     const [macros, setMacros] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -36,6 +46,8 @@ export default function FoundryPage() {
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedFolder, setSelectedFolder] = useState("All");
     const [copiedPath, setCopiedPath] = useState(null);
+    const [copiedLinkId, setCopiedLinkId] = useState(null);
+    const [highlightedId, setHighlightedId] = useState(null);
 
     const fetchMacros = async () => {
         setLoading(true);
@@ -62,6 +74,8 @@ export default function FoundryPage() {
                 return true;
             });
 
+            const usedIds = new Map();
+
             const loadedMacros = await Promise.all(
                 files.map(async (file) => {
                     const encodedPath = file.path
@@ -76,7 +90,14 @@ export default function FoundryPage() {
                     const name = parts.pop() || file.path;
                     const folder = parts.length > 0 ? parts.join(" / ") : "Root";
 
+                    // Generate a unique, URL-safe ID matching the macro name
+                    const baseId = slugify(name) || "macro";
+                    const count = usedIds.get(baseId) || 0;
+                    usedIds.set(baseId, count + 1);
+                    const id = count === 0 ? baseId : `${baseId}-${count + 1}`;
+
                     return {
+                        id,
                         path: file.path,
                         name,
                         folder,
@@ -99,6 +120,34 @@ export default function FoundryPage() {
         fetchMacros();
     }, []);
 
+    // Scroll to the card matching the URL #hash once macros finish loading
+    useEffect(() => {
+        if (loading || macros.length === 0) return;
+
+        const scrollToHash = () => {
+            const hash = window.location.hash.replace("#", "").toLowerCase();
+            if (!hash) return;
+
+            const el = document.getElementById(hash);
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+                setHighlightedId(hash);
+                setTimeout(() => {
+                    setHighlightedId((prev) => (prev === hash ? null : prev));
+                }, 2500);
+            }
+        };
+
+        // Wait a tick for Framer Motion cards to mount into the DOM
+        const timer = setTimeout(scrollToHash, 150);
+        window.addEventListener("hashchange", scrollToHash);
+
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener("hashchange", scrollToHash);
+        };
+    }, [loading, macros]);
+
     const folders = useMemo(() => {
         const unique = Array.from(new Set(macros.map((m) => m.folder))).sort();
         return ["All", ...unique];
@@ -117,25 +166,35 @@ export default function FoundryPage() {
         });
     }, [macros, selectedFolder, searchQuery]);
 
-    const handleCopy = async (path, content) => {
+    const copyText = async (text) => {
         try {
-            await navigator.clipboard.writeText(content);
-            setCopiedPath(path);
-            setTimeout(() => {
-                setCopiedPath((prev) => (prev === path ? null : prev));
-            }, 2000);
+            await navigator.clipboard.writeText(text);
         } catch {
             const textarea = document.createElement("textarea");
-            textarea.value = content;
+            textarea.value = text;
             document.body.appendChild(textarea);
             textarea.select();
             document.execCommand("copy");
             document.body.removeChild(textarea);
-            setCopiedPath(path);
-            setTimeout(() => {
-                setCopiedPath((prev) => (prev === path ? null : prev));
-            }, 2000);
         }
+    };
+
+    const handleCopy = async (path, content) => {
+        await copyText(content);
+        setCopiedPath(path);
+        setTimeout(() => {
+            setCopiedPath((prev) => (prev === path ? null : prev));
+        }, 2000);
+    };
+
+    const handleCopyLink = async (id) => {
+        const url = `${window.location.origin}${window.location.pathname}#${id}`;
+        window.history.replaceState(null, "", `#${id}`);
+        await copyText(url);
+        setCopiedLinkId(id);
+        setTimeout(() => {
+            setCopiedLinkId((prev) => (prev === id ? null : prev));
+        }, 2000);
     };
 
     return (
@@ -158,7 +217,7 @@ export default function FoundryPage() {
                     transition={{ duration: 0.7 }}
                     className="text-5xl md:text-6xl font-bold text-slate-800 mb-6 leading-tight"
                 >
-                    The <span className="text-teal-600">Foundry</span> Fun
+                    The <span className="text-teal-600">Foundry</span>
                 </motion.h1>
 
                 <motion.p
@@ -223,8 +282,8 @@ export default function FoundryPage() {
                                         key={folder}
                                         onClick={() => setSelectedFolder(folder)}
                                         className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${isActive
-                                            ? "bg-teal-600 text-amber-50 shadow-sm"
-                                            : "bg-amber-50 text-slate-700 hover:bg-amber-100 border border-amber-400/30"
+                                                ? "bg-teal-600 text-amber-50 shadow-sm"
+                                                : "bg-amber-50 text-slate-700 hover:bg-amber-100 border border-amber-400/30"
                                             }`}
                                     >
                                         {folder}
@@ -280,14 +339,24 @@ export default function FoundryPage() {
 
                             {filteredMacros.map((macro, index) => {
                                 const isCopied = copiedPath === macro.path;
+                                const isLinkCopied = copiedLinkId === macro.id;
+                                const isHighlighted = highlightedId === macro.id;
+
                                 return (
                                     <motion.div
                                         key={macro.path}
+                                        id={macro.id}
                                         initial={{ opacity: 0, y: 16 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.3) }}
+                                        className="scroll-mt-28"
                                     >
-                                        <Card className="rounded-2xl shadow-md bg-white border-amber-400/20 overflow-hidden">
+                                        <Card
+                                            className={`rounded-2xl shadow-md bg-white overflow-hidden transition-all duration-500 ${isHighlighted
+                                                    ? "ring-4 ring-teal-500/60 border-teal-500"
+                                                    : "border-amber-400/20"
+                                                }`}
+                                        >
                                             {/* Card Header */}
                                             <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-white border-b border-amber-400/20">
                                                 <div className="flex items-center gap-3 min-w-0">
@@ -296,7 +365,12 @@ export default function FoundryPage() {
                                                     </div>
                                                     <div className="min-w-0">
                                                         <h3 className="text-lg font-bold text-slate-800 truncate">
-                                                            {macro.name}
+                                                            <a
+                                                                href={`#${macro.id}`}
+                                                                className="hover:text-teal-600 transition-colors"
+                                                            >
+                                                                {macro.name}
+                                                            </a>
                                                         </h3>
                                                         <div className="flex items-center gap-2 text-xs text-slate-500">
                                                             <span>{macro.folder}</span>
@@ -307,6 +381,17 @@ export default function FoundryPage() {
                                                 </div>
 
                                                 <div className="flex items-center gap-2 shrink-0">
+                                                    <button
+                                                        onClick={() => handleCopyLink(macro.id)}
+                                                        className="p-2 rounded-lg text-slate-500 hover:text-teal-600 hover:bg-amber-50 transition-colors"
+                                                        title={`Copy link to #${macro.id}`}
+                                                    >
+                                                        {isLinkCopied ? (
+                                                            <Check className="w-4 h-4 text-emerald-600" />
+                                                        ) : (
+                                                            <Link2 className="w-4 h-4" />
+                                                        )}
+                                                    </button>
                                                     <a
                                                         href={macro.htmlUrl}
                                                         target="_blank"
@@ -319,8 +404,8 @@ export default function FoundryPage() {
                                                     <Button
                                                         onClick={() => handleCopy(macro.path, macro.content)}
                                                         className={`rounded-xl px-4 py-2 text-sm font-medium transition-all ${isCopied
-                                                            ? "bg-emerald-600 hover:bg-emerald-600 text-white"
-                                                            : "bg-teal-600 hover:bg-orange-500 text-amber-50"
+                                                                ? "bg-emerald-600 hover:bg-emerald-600 text-white"
+                                                                : "bg-teal-600 hover:bg-orange-500 text-amber-50"
                                                             }`}
                                                     >
                                                         {isCopied ? (
@@ -361,10 +446,7 @@ export default function FoundryPage() {
                 <p className="text-lg max-w-xl text-slate-800/80 mb-8">
                     If you have an idea for a macro or need a digital home built with care, let&apos;s talk.
                 </p>
-                <Button
-                    asChild
-                    className="bg-teal-600 hover:bg-orange-500 text-amber-50 px-8 py-6 rounded-xl shadow-lg text-lg transition-all transform hover:scale-105"
-                >
+                <Button className="bg-teal-600 hover:bg-orange-500 text-amber-50 px-8 py-6 rounded-xl shadow-lg text-lg transition-all transform hover:scale-105">
                     <a href="mailto:david@davesdelightful.dev">Let&apos;s Chat</a>
                 </Button>
             </section>
