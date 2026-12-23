@@ -15,25 +15,28 @@ export default function PortfolioPage() {
             longDesc: "Managed on a long-term retainer, this site features easy client access, resource guides, and a link to an external Square store site, all while maintaining a 'friendly protector' brand voice.",
             tech: ["Webflow", "E-commerce", "Retainer Management"],
             icon: <Shield className="w-8 h-8 text-teal-600" />,
-            category: "Small Business"
+            category: "Small Business",
+            details: [
+                "Square Store links",
+                "Automated class booking system for in-person training",
+                "Custom-built popup logic",
+            ]
         },
         {
             title: "Genesis Water Co.",
-            url: "https://www.genesiswaterco.com/",
-            description: "A high-performance startup site focused on industrial water process innovation and resource conservation.",
-            longDesc: "Built for speed and clarity, this Next.js application serves as a professional gateway for a company with 20+ years of technical expertise in sustainable water solutions.",
+            url: "https://genesis-water-co.vercel.app/",
+            buttonText: "View Demo Site",
+            description: "An initial digital business card site built for a startup focused on industrial water process innovation and resource conservation.",
+            longDesc: "Established as a fast, foundational web presence using Next.js, this archived demo showcases a clean, professional gateway built for a company with 20+ years of technical expertise in sustainable water solutions.",
             tech: ["Next.js", "React", "Tailwind CSS"],
             icon: <Droplets className="w-8 h-8 text-teal-600" />,
-            category: "Startup / Industrial"
-        },
-        {
-            title: "Sumerian Transportation",
-            url: "https://www.sumeriantransportation.org/",
-            description: "(MADE FOR A FICTIONAL COMPANY) A modern logistics and transportation hub with a focus on heavy-duty reliability and fleet management.",
-            longDesc: "A personal project created for a fictional company, exploring some creative choices in code. It features a clean, robust UI.",
-            tech: ["Next.js", "Modern UI", "Logistics Focus"],
-            icon: <Truck className="w-8 h-8 text-teal-600" />,
-            category: "Personal Project"
+            category: "Startup / Archived Demo",
+            details: [
+                "Clean, industrial-grade UI for B2B credibility",
+                "Built as a scalable digital business card foundation",
+                "Optimized for high-intent SEO and technical search terms",
+                "Responsive layout for field-access and mobile users"
+            ]
         },
         {
             title: "Confidential Enterprise FinTech",
@@ -48,6 +51,35 @@ export default function PortfolioPage() {
                 "Marketo integration for enterprise lead management",
                 "Calendly scheduling automation for sales teams",
                 "Custom cookie-based popup logic and compliance"
+            ]
+        },
+        {
+            title: "Sumerian Transportation",
+            url: "https://www.sumeriantransportation.org/",
+            description: "(MADE FOR A FICTIONAL COMPANY) A modern logistics and transportation hub with a focus on heavy-duty reliability and fleet management.",
+            longDesc: "A personal project created for a fictional company, exploring some creative choices in code. It features a clean, robust UI.",
+            tech: ["Next.js", "Modern UI", "Logistics Focus"],
+            icon: <Truck className="w-8 h-8 text-teal-600" />,
+            category: "Personal Project",
+            details: [
+                "High-performance Next.js build for fleet showcase",
+                "Robust UI design mirroring industrial strength",
+                "Performance-first architecture for rapid information retrieval"
+            ]
+        },
+        {
+            title: "Dave's Delightful Developments",
+            url: "https://www.davesdelightful.dev/",
+            description: "The digital 'Front Porch' for my development studio, built to demonstrate high-performance storytelling.",
+            longDesc: "This Next.js application utilizes the App Router for lightning-fast navigation and Framer Motion for a 'delightful' user experience that mirrors my commitment to care.",
+            tech: ["Next.js 14", "Framer Motion", "Tailwind CSS", "App Router"],
+            icon: <Layout className="w-8 h-8 text-teal-600" />,
+            category: "Self-Published / Studio",
+            details: [
+                "Fluid motion-driven UI for brand storytelling",
+                "Optimized App Router architecture for SEO",
+                "Tailwind CSS custom theme implementation",
+                "Responsive design focused on accessibility"
             ]
         },
     ];
@@ -142,7 +174,7 @@ export default function PortfolioPage() {
                                             {project.url ? (
                                                 <Button className="bg-teal-600 hover:bg-orange-500 text-amber-50 px-6 py-4 rounded-xl shadow-lg transition-all group">
                                                     <a href={project.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-bold">
-                                                        Visit Digital Home <ExternalLink className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                                                        {project.buttonText || "Visit Digital Home"} <ExternalLink className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                                                     </a>
                                                 </Button>
                                             ) : (

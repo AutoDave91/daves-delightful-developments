@@ -32,10 +32,12 @@ export default function Navbar() {
                     <li className="hover:text-ddd-orange transition cursor-pointer">
                         <Link href="/about">About</Link>
                     </li>
+                    {/* <li className="hover:text-ddd-orange transition cursor-pointer">
+                        <Link href="/services">Services</Link>
+                    </li> */}
                     <li className="hover:text-ddd-orange transition cursor-pointer">
                         <Link href="/portfolio">Portfolio</Link>
                     </li>
-                    {/* <li className="hover:text-ddd-orange transition cursor-pointer">Services</li>  */}
                     {/* <li className="hover:text-ddd-orange transition cursor-pointer">Contact</li> */}
                 </ul>
 
