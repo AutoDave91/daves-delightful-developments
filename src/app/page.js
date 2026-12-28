@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Code, Globe, Home, Heart, Mail } from "lucide-react";
+import { Code, Globe, Home, Heart, Mail, Terminal, ArrowRight, Dices } from "lucide-react";
 import Image from "next/image";
 
 export default function HomePage() {
@@ -20,34 +21,13 @@ export default function HomePage() {
     },
     {
       icon: <Home className="w-10 h-10 text-teal-600" />,
-      title: "WordPress Solutions",
-      desc: "Sites that grow with your business — primarily a solution for eCommerce.",
+      title: "Retainer Solutions",
+      desc: "Allow us to grow with you, taking care of the website elements for you as you go.",
     },
   ];
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-amber-50 to-amber-400 text-slate-800">
-      {/* Navigation */}
-      {/* <nav className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-white/70 backdrop-blur-md border-b border-amber-50">
-        <a href="#" className="text-slate-800 font-bold text-xl">
-          Dave’s Delightful Developments
-        </a>
-        <div className="hidden md:flex items-center gap-8">
-          <a href="#services" className="text-slate-800/80 hover:text-orange-500 transition">
-            Services
-          </a>
-          <a href="#values" className="text-slate-800/80 hover:text-orange-500 transition">
-            Values
-          </a>
-          <a href="#contact" className="text-slate-800/80 hover:text-orange-500 transition">
-            Contact
-          </a>
-          <Button className="bg-teal-600 hover:bg-orange-500 text-amber-50 px-5 py-2 rounded-xl shadow">
-            Get a Quote
-          </Button>
-        </div>
-      </nav> */}
-
       {/* Hero Section */}
       <section className="flex flex-col items-center text-center px-6 pt-36 pb-32">
         <Image
@@ -80,12 +60,6 @@ export default function HomePage() {
           transition={{ delay: 0.4 }}
           className="mt-8 flex gap-4"
         >
-          {/* <Button className="bg-teal-600 hover:bg-orange-500 text-amber-50 px-6 py-3 rounded-xl shadow-lg">
-            Contact Me
-          </Button> */}
-          {/* <Button variant="outline" className="border-teal-600 text-teal-600 hover:bg-amber-50 px-6 py-3 rounded-xl">
-            View Projects
-          </Button> */}
         </motion.div>
       </section>
 
@@ -132,43 +106,99 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Contact Section */}
-      {/* <section id="contact" className="px-6 py-24 bg-white border-t border-amber-400/40">
-        <div className="max-w-xl mx-auto text-center">
-          <Mail className="w-12 h-12 text-teal-600 mx-auto mb-4" />
-          <h2 className="text-3xl font-semibold text-slate-800 mb-6">
-            Get in Touch
-          </h2>
-          <p className="text-slate-800/80 mb-8">
-            Whether you’re starting something new or improving what you already have,
-            let’s build something delightful together.
-          </p>
+      {/* Beyond Work / The Foundry Section */}
+      <section className="px-6 py-20 bg-white border-t border-amber-400/30">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          {/* Copy Side */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center md:text-left"
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-400/40 text-teal-700 text-xs font-semibold uppercase tracking-wider mb-4">
+              <Dices className="w-3.5 h-3.5" />
+              Work Hard, Roll Well
+            </div>
 
-          <form className="flex flex-col gap-4 text-left">
-            <input
-              type="text"
-              placeholder="Your Name"
-              className="p-3 rounded-lg border border-amber-400/40 focus:outline-none focus:ring-2 focus:ring-amber-400"
-              required
-            />
-            <input
-              type="email"
-              placeholder="Your Email"
-              className="p-3 rounded-lg border border-amber-400/40 focus:outline-none focus:ring-2 focus:ring-amber-400"
-              required
-            />
-            <textarea
-              placeholder="Tell me a bit about your project..."
-              rows="5"
-              className="p-3 rounded-lg border border-amber-400/40 focus:outline-none focus:ring-2 focus:ring-amber-400"
-              required
-            />
-            <Button type="submit" className="bg-teal-600 hover:bg-orange-500 text-amber-50 px-6 py-3 rounded-xl shadow-lg">
-              Send Message
-            </Button>
-          </form>
+            <h2 className="text-3xl font-semibold text-slate-800 mb-4">
+              Where Code Meets Play
+            </h2>
+
+            <p className="text-lg text-slate-800/80 leading-relaxed mb-4">
+              We believe great engineering comes from a genuine love of solving puzzles. When we aren’t building production web apps for businesses, we bring that same craftsmanship to tabletop gaming—writing open-source JavaScript modules, automation scripts, and custom tools for Foundry VTT.
+            </p>
+
+            <p className="text-sm text-slate-600 leading-relaxed mb-8">
+              It’s our sandbox for keeping skills sharp, exploring real-time interfaces, and having a little fun along the way.
+            </p>
+
+            <Link
+              href="/foundry"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-600 hover:bg-orange-500 text-amber-50 font-semibold shadow-md transition-all"
+            >
+              <span>Visit The Foundry</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+
+          {/* Image / Visual Side */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+          >
+            <Card className="rounded-2xl shadow-md overflow-hidden bg-amber-50 border-amber-400/40">
+              <CardContent className="p-0">
+                {/* Option A: Once you have an image in /public, uncomment this and remove the placeholder div below */}
+                {/* <Image
+            src="/foundry-preview.png"
+            alt="Foundry VTT custom modules and tabletop tools"
+            width={600}
+            height={400}
+            className="w-full h-auto object-cover"
+          /> */}
+
+                {/* Option B: Clean CSS placeholder that matches your site until you add an image */}
+                <div className="aspect-[16/10] bg-gradient-to-br from-slate-800 via-slate-900 to-teal-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                  {/* Subtle VTT grid background */}
+                  <div
+                    className="absolute inset-0 opacity-15"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(to right, #5eead4 1px, transparent 1px), linear-gradient(to bottom, #5eead4 1px, transparent 1px)",
+                      backgroundSize: "32px 32px",
+                    }}
+                  />
+                  <div className="relative flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 text-teal-200 text-xs font-mono">
+                      <Terminal className="w-3.5 h-3.5" />
+                      module.json
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold border border-teal-400/30">
+                      Open Source
+                    </span>
+                  </div>
+
+                  <div className="relative space-y-2 font-mono text-xs sm:text-sm">
+                    <div className="text-amber-300/90">
+                      <span className="text-teal-400">const</span> macro = <span className="text-amber-200">&quot;Dave&apos;s Little Details&quot;</span>;
+                    </div>
+                    <div className="text-slate-300/80">
+                      <span className="text-teal-400">await</span> game.syncFromGitHub();
+                    </div>
+                    <div className="text-emerald-400/90 pt-1">
+                      &#10003; Ready for session night
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
         </div>
-      </section> */}
+      </section>
     </main>
   );
 }

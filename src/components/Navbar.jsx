@@ -38,6 +38,9 @@ export default function Navbar() {
                     <li className="hover:text-ddd-orange transition cursor-pointer">
                         <Link href="/portfolio">Portfolio</Link>
                     </li>
+                    <li className="hover:text-ddd-orange transition cursor-pointer">
+                        <Link href="/foundry">Foundry</Link>
+                    </li>
                     {/* <li className="hover:text-ddd-orange transition cursor-pointer">Contact</li> */}
                 </ul>
 
