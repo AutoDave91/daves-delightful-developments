@@ -18,11 +18,12 @@ import {
 } from "lucide-react";
 
 const REPO_OWNER = "AutoDave91";
-const REPO_NAME = "Dave-s-Little-Details";
+const REPO_NAME = "Daves-Little-Details";
 const REPO_BRANCH = "main";
+const MACROS_FOLDER = "macros";
 const GITHUB_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/tree/${REPO_BRANCH}`;
 
-const IGNORED_FILES = new Set(["readme.md", "license", ".gitignore", ".gitattributes", ".ds_store"]);
+const IGNORED_FILES = new Set(["readme.md", "license", ".gitignore", ".gitattributes", ".ds_store", "macros.json"]);
 const IGNORED_EXTS = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".pdf", ".zip"]);
 
 function getExt(filename) {
@@ -44,7 +45,6 @@ export default function FoundryPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [searchQuery, setSearchQuery] = useState("");
-    const [selectedFolder, setSelectedFolder] = useState("All");
     const [copiedPath, setCopiedPath] = useState(null);
     const [copiedLinkId, setCopiedLinkId] = useState(null);
     const [highlightedId, setHighlightedId] = useState(null);
@@ -67,7 +67,7 @@ export default function FoundryPage() {
             const treeData = await treeRes.json();
             const files = (treeData.tree || []).filter((item) => {
                 if (item.type !== "blob") return false;
-                if (!item.path.includes("/")) return false; // skip root-level files
+                if (!item.path.startsWith(`${MACROS_FOLDER}/`)) return false;
                 const name = item.path.split("/").pop()?.toLowerCase() || "";
                 const ext = getExt(name);
                 if (IGNORED_FILES.has(name) || IGNORED_EXTS.has(ext)) return false;
@@ -148,23 +148,15 @@ export default function FoundryPage() {
         };
     }, [loading, macros]);
 
-    const folders = useMemo(() => {
-        const unique = Array.from(new Set(macros.map((m) => m.folder))).sort();
-        return ["All", ...unique];
-    }, [macros]);
-
     const filteredMacros = useMemo(() => {
-        return macros.filter((m) => {
-            const matchesFolder = selectedFolder === "All" || m.folder === selectedFolder;
-            const q = searchQuery.toLowerCase().trim();
-            const matchesSearch =
-                !q ||
+        const q = searchQuery.toLowerCase().trim();
+        if (!q) return macros;
+        return macros.filter(
+            (m) =>
                 m.name.toLowerCase().includes(q) ||
-                m.folder.toLowerCase().includes(q) ||
-                m.content.toLowerCase().includes(q);
-            return matchesFolder && matchesSearch;
-        });
-    }, [macros, selectedFolder, searchQuery]);
+                m.content.toLowerCase().includes(q)
+        );
+    }, [macros, searchQuery]);
 
     const copyText = async (text) => {
         try {
@@ -259,39 +251,19 @@ export default function FoundryPage() {
                 </motion.div>
             </section>
 
-            {/* Search & Filter Band */}
+            {/* Search Band */}
             <section className="px-6 py-10 bg-white shadow-inner border-y border-amber-400/30">
-                <div className="max-w-5xl mx-auto space-y-6">
+                <div className="max-w-5xl mx-auto">
                     <div className="relative">
                         <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
                         <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Search macros by name, folder, or code..."
+                            placeholder="Search macros by name or code..."
                             className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-amber-400/40 bg-amber-50/40 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/50 transition-all"
                         />
                     </div>
-
-                    {folders.length > 2 && (
-                        <div className="flex flex-wrap items-center gap-2">
-                            {folders.map((folder) => {
-                                const isActive = selectedFolder === folder;
-                                return (
-                                    <button
-                                        key={folder}
-                                        onClick={() => setSelectedFolder(folder)}
-                                        className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${isActive
-                                            ? "bg-teal-600 text-amber-50 shadow-sm"
-                                            : "bg-amber-50 text-slate-700 hover:bg-amber-100 border border-amber-400/30"
-                                            }`}
-                                    >
-                                        {folder}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    )}
                 </div>
             </section>
 
@@ -380,7 +352,7 @@ export default function FoundryPage() {
                         <div className="text-center py-16 text-slate-600">
                             <Code2 className="w-12 h-12 text-amber-400 mx-auto mb-3" />
                             <p className="text-lg font-semibold text-slate-700">No macros found</p>
-                            <p className="text-sm mt-1">Try adjusting your search or folder filter.</p>
+                            <p className="text-sm mt-1">Try adjusting your search.</p>
                         </div>
                     )}
 
