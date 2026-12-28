@@ -15,6 +15,8 @@ import {
     Wrench,
     Copy,
     Check,
+    Radio,
+    SunMedium
 } from "lucide-react";
 
 const PROJECTS = [
@@ -30,6 +32,29 @@ const PROJECTS = [
             "https://github.com/AutoDave91/Daves-Little-Details/releases/latest/download/module.json",
         icon: Terminal,
         ctaLabel: "Browse Macros",
+    }, {
+        slug: null,
+        title: "PF2e Live Broadcast Bridge",
+        category: "Module",
+        status: "Planned",
+        description:
+            "A Foundry VTT companion module that pairs with a custom Discord audio bot to drive reactive OBS speaking overlays and a live party status dashboard. Automatically swaps rosters across rotating campaigns and links companions with their main characters.",
+        repoUrl: null,
+        manifestUrl: null,
+        icon: Radio,
+        ctaLabel: null,
+    }, {
+        slug: null,
+        title: "No Washout Tokens",
+        category: "Module",
+        status: "Planned",
+        description:
+            "A lightweight, opt-in Foundry VTT module that keeps token artwork crisp and readable above bright or colored lights while preserving neutral dimming in dim light and darkness. Designed with zero overhead for players who leave it disabled.",
+        footerNote: "In development — release details coming soon.",
+        repoUrl: null,
+        manifestUrl: null,
+        icon: SunMedium,
+        ctaLabel: null,
     },
 ];
 
@@ -77,7 +102,7 @@ export default function FoundryHubPage() {
                     transition={{ delay: 0.2 }}
                     className="text-xl max-w-2xl text-slate-800/80 leading-relaxed"
                 >
-                    Custom modules, macro packs, and quality-of-life tools built to make running your tabletop games a little smoother.
+                    Custom JavaScript modules, macro packs, and GitHub-synced automation tools. Built for smoother tabletop games—and as a public sandbox for clean, interactive code.
                 </motion.p>
             </section>
 
@@ -97,25 +122,39 @@ export default function FoundryHubPage() {
                         {PROJECTS.map((project, index) => {
                             const Icon = project.icon;
                             const isCopied = copiedSlug === project.slug;
+                            const isLive = project.status === "Live";
 
                             return (
                                 <motion.div
-                                    key={project.slug}
+                                    key={project.slug || project.title}
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.4, delay: index * 0.1 }}
                                 >
-                                    <Card className="h-full rounded-2xl shadow-md bg-amber-50/40 border-amber-400/30 hover:border-teal-500/50 hover:shadow-lg transition-all flex flex-col">
+                                    <Card
+                                        className={`h-full rounded-2xl transition-all flex flex-col ${isLive
+                                            ? "shadow-md bg-amber-50/40 border-amber-400/30 hover:border-teal-500/50 hover:shadow-lg"
+                                            : "border-2 border-dashed border-amber-400/40 bg-amber-50/20"
+                                            }`}
+                                    >
                                         <CardContent className="p-8 flex flex-col h-full">
                                             <div className="flex items-start justify-between gap-4 mb-5">
-                                                <div className="p-3 rounded-xl bg-white border border-amber-400/30 text-teal-600 shadow-sm">
+                                                <div
+                                                    className={`p-3 rounded-xl bg-white border border-amber-400/30 shadow-sm ${isLive ? "text-teal-600" : "text-slate-500"
+                                                        }`}
+                                                >
                                                     <Icon className="w-6 h-6" />
                                                 </div>
                                                 <div className="flex items-center gap-2">
                                                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-amber-400/30 text-slate-600">
                                                         {project.category}
                                                     </span>
-                                                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-teal-600 text-amber-50">
+                                                    <span
+                                                        className={`px-3 py-1 rounded-full text-xs font-semibold ${isLive
+                                                            ? "bg-teal-600 text-amber-50"
+                                                            : "bg-amber-200/70 text-slate-700"
+                                                            }`}
+                                                    >
                                                         {project.status}
                                                     </span>
                                                 </div>
@@ -129,58 +168,66 @@ export default function FoundryHubPage() {
                                             </p>
 
                                             <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-amber-400/20">
-                                                <Button className="bg-teal-600 hover:bg-orange-500 text-amber-50 px-5 py-5 rounded-xl shadow-sm transition-all">
-                                                    <Link
-                                                        href={project.slug}
-                                                        className="inline-flex items-center gap-2"
-                                                    >
-                                                        <span>{project.ctaLabel}</span>
-                                                        <ArrowRight className="w-4 h-4 shrink-0" />
-                                                    </Link>
-                                                </Button>
+                                                {isLive && project.slug ? (
+                                                    <>
+                                                        <Button className="bg-teal-600 hover:bg-orange-500 text-amber-50 px-5 py-5 rounded-xl shadow-sm transition-all">
+                                                            <Link
+                                                                href={project.slug}
+                                                                className="inline-flex items-center gap-2"
+                                                            >
+                                                                <span>{project.ctaLabel}</span>
+                                                                <ArrowRight className="w-4 h-4 shrink-0" />
+                                                            </Link>
+                                                        </Button>
 
-                                                {project.repoUrl && (
-                                                    <Button
-                                                        variant="outline"
-                                                        className="bg-white hover:bg-amber-50 border-amber-400/40 text-slate-700 px-4 py-5 rounded-xl"
-                                                    >
-                                                        <a
-                                                            href={project.repoUrl}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className="inline-flex items-center gap-2"
-                                                        >
-                                                            <FolderGit2 className="w-4 h-4 text-teal-600 shrink-0" />
-                                                            <span>GitHub</span>
-                                                            <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
-                                                        </a>
-                                                    </Button>
-                                                )}
-
-                                                {project.manifestUrl && (
-                                                    <Button
-                                                        type="button"
-                                                        variant="outline"
-                                                        onClick={() =>
-                                                            handleCopyManifest(
-                                                                project.slug,
-                                                                project.manifestUrl
-                                                            )
-                                                        }
-                                                        className="bg-white hover:bg-amber-50 border-amber-400/40 text-slate-700 px-4 py-5 rounded-xl inline-flex items-center gap-2"
-                                                    >
-                                                        {isCopied ? (
-                                                            <>
-                                                                <Check className="w-4 h-4 text-teal-600 shrink-0" />
-                                                                <span>Copied!</span>
-                                                            </>
-                                                        ) : (
-                                                            <>
-                                                                <Copy className="w-4 h-4 text-teal-600 shrink-0" />
-                                                                <span>Copy Manifest</span>
-                                                            </>
+                                                        {project.repoUrl && (
+                                                            <Button
+                                                                variant="outline"
+                                                                className="bg-white hover:bg-amber-50 border-amber-400/40 text-slate-700 px-4 py-5 rounded-xl"
+                                                            >
+                                                                <a
+                                                                    href={project.repoUrl}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    className="inline-flex items-center gap-2"
+                                                                >
+                                                                    <FolderGit2 className="w-4 h-4 text-teal-600 shrink-0" />
+                                                                    <span>GitHub</span>
+                                                                    <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
+                                                                </a>
+                                                            </Button>
                                                         )}
-                                                    </Button>
+
+                                                        {project.manifestUrl && (
+                                                            <Button
+                                                                type="button"
+                                                                variant="outline"
+                                                                onClick={() =>
+                                                                    handleCopyManifest(
+                                                                        project.slug,
+                                                                        project.manifestUrl
+                                                                    )
+                                                                }
+                                                                className="bg-white hover:bg-amber-50 border-amber-400/40 text-slate-700 px-4 py-5 rounded-xl inline-flex items-center gap-2"
+                                                            >
+                                                                {isCopied ? (
+                                                                    <>
+                                                                        <Check className="w-4 h-4 text-teal-600 shrink-0" />
+                                                                        <span>Copied!</span>
+                                                                    </>
+                                                                ) : (
+                                                                    <>
+                                                                        <Copy className="w-4 h-4 text-teal-600 shrink-0" />
+                                                                        <span>Copy Manifest</span>
+                                                                    </>
+                                                                )}
+                                                            </Button>
+                                                        )}
+                                                    </>
+                                                ) : (
+                                                    <span className="text-sm text-slate-500 italic">
+                                                        {project.footerNote || "In planning & architecture — release details coming soon."}
+                                                    </span>
                                                 )}
                                             </div>
                                         </CardContent>

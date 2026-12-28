@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Heart, ShieldCheck, Eye, MessageCircle, Globe, Code, Layout } from "lucide-react";
+import { Heart, ShieldCheck, Eye, MessageCircle, Globe, Code, Layout, Terminal, ArrowRight } from "lucide-react";
 
 export default function AboutPage() {
     return (
@@ -112,11 +113,33 @@ export default function AboutPage() {
                                 <p className="text-slate-600 text-sm">For high-performance, custom-coded applications that need lightning speed.</p>
                             </div>
                         </div>
-                        <div className="flex items-start gap-4 p-4 rounded-xl hover:bg-amber-50 transition-colors">
+                        {/* <div className="flex items-start gap-4 p-4 rounded-xl hover:bg-amber-50 transition-colors">
                             <Layout className="w-6 h-6 text-teal-600 mt-1" />
                             <div>
                                 <h4 className="font-bold text-slate-800">WordPress</h4>
                                 <p className="text-slate-600 text-sm">For versatile, time-tested solutions that grow with your eCommerce goals.</p>
+                            </div>
+                        </div> */}
+                        <div className="flex items-start gap-4 p-4 rounded-xl hover:bg-amber-50 transition-colors border border-transparent hover:border-amber-400/30">
+                            <Terminal className="w-6 h-6 text-teal-600 mt-1 shrink-0" />
+                            <div className="flex-1">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 className="font-bold text-slate-800">
+                                        Custom Scripting &amp; Interactive Tools
+                                    </h4>
+                                    <Link
+                                        href="/foundry"
+                                        className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-orange-500 transition-colors"
+                                    >
+                                        Visit The Foundry <ArrowRight className="w-3.5 h-3.5" />
+                                    </Link>
+                                </div>
+                                <p className="text-slate-600 text-sm mt-1">
+                                    Beyond standard websites, I build open-source JavaScript modules, GitHub-synced code libraries, and automation tools—primarily showcased in my{" "}
+                                    <Link href="/foundry" className="underline decoration-teal-600/40 hover:text-teal-700">
+                                        Foundry VTT workshop
+                                    </Link>.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -133,9 +156,6 @@ export default function AboutPage() {
                     <Button className="bg-teal-600 hover:bg-orange-500 text-amber-50 px-8 py-6 rounded-xl shadow-lg text-lg transition-all transform hover:scale-105">
                         <a href="mailto:david@davesdelightful.dev">Let’s Chat</a>
                     </Button>
-                    {/* <p className="text-slate-800 font-medium mt-4">
-                        Email directly: <span className="underline decoration-teal-600">david@davesdelightful.dev</span>
-                    </p> */}
                 </div>
             </section>
         </main>
