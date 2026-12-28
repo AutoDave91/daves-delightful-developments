@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,8 @@ import {
     ExternalLink,
     Sparkles,
     Wrench,
+    Copy,
+    Check,
 } from "lucide-react";
 
 const PROJECTS = [
@@ -22,13 +25,29 @@ const PROJECTS = [
         status: "Live",
         description:
             "A growing collection of ready-to-use Foundry VTT macros synced straight from GitHub. Browse by pack, search the code, and copy scripts directly into your hotbar.",
-        repoUrl: "https://github.com/AutoDave91/Dave-s-Little-Details/tree/main",
+        repoUrl: "https://github.com/AutoDave91/Daves-Little-Details/tree/main",
+        manifestUrl:
+            "https://github.com/AutoDave91/Daves-Little-Details/releases/latest/download/module.json",
         icon: Terminal,
         ctaLabel: "Browse Macros",
     },
 ];
 
 export default function FoundryHubPage() {
+    const [copiedSlug, setCopiedSlug] = useState(null);
+
+    const handleCopyManifest = async (slug, url) => {
+        try {
+            await navigator.clipboard.writeText(url);
+            setCopiedSlug(slug);
+            setTimeout(() => {
+                setCopiedSlug((prev) => (prev === slug ? null : prev));
+            }, 2000);
+        } catch (err) {
+            console.error("Failed to copy manifest URL:", err);
+        }
+    };
+
     return (
         <main className="min-h-screen bg-gradient-to-b from-amber-50 to-amber-400 text-slate-800">
             {/* Hero Section */}
@@ -77,6 +96,8 @@ export default function FoundryHubPage() {
                     <div className="grid md:grid-cols-2 gap-8">
                         {PROJECTS.map((project, index) => {
                             const Icon = project.icon;
+                            const isCopied = copiedSlug === project.slug;
+
                             return (
                                 <motion.div
                                     key={project.slug}
@@ -133,6 +154,32 @@ export default function FoundryHubPage() {
                                                             <span>GitHub</span>
                                                             <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
                                                         </a>
+                                                    </Button>
+                                                )}
+
+                                                {project.manifestUrl && (
+                                                    <Button
+                                                        type="button"
+                                                        variant="outline"
+                                                        onClick={() =>
+                                                            handleCopyManifest(
+                                                                project.slug,
+                                                                project.manifestUrl
+                                                            )
+                                                        }
+                                                        className="bg-white hover:bg-amber-50 border-amber-400/40 text-slate-700 px-4 py-5 rounded-xl inline-flex items-center gap-2"
+                                                    >
+                                                        {isCopied ? (
+                                                            <>
+                                                                <Check className="w-4 h-4 text-teal-600 shrink-0" />
+                                                                <span>Copied!</span>
+                                                            </>
+                                                        ) : (
+                                                            <>
+                                                                <Copy className="w-4 h-4 text-teal-600 shrink-0" />
+                                                                <span>Copy Manifest</span>
+                                                            </>
+                                                        )}
                                                     </Button>
                                                 )}
                                             </div>
