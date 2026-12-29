@@ -119,7 +119,7 @@ export const FOUNDRY_PROJECTS = [
         badge: "Desktop App",
         category: "Module", // keeps the non-macro-browser template on /foundry/[slug]
         status: "Coming Soon",
-        iconKey: "dices", // or keep "terminal" if you haven't added a new icon to ICONS yet
+        iconKey: "dices",
         ctaLabel: "View App",
         creator: CREATORS.wonsnot,
         description:
