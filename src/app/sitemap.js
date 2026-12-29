@@ -9,6 +9,7 @@ export default function sitemap() {
         '/foundry',
         '/portfolio',
         '/services',
+        '/privacy',
     ].map((route) => ({
         url: `${BASE_URL}${route}`,
         lastModified: new Date('2026-12-29'),

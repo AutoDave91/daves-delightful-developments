@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
     return (
         <footer className="bg-slate-800 text-amber-50 py-8 mt-16">
@@ -15,9 +17,18 @@ export default function Footer() {
 
                 {/* Footer Info */}
                 <p className="text-sm text-amber-50/80">
-                    © {new Date().getFullYear()} Dave's Delightful Developments. All rights reserved.
+                    © {new Date().getFullYear()} Dave&apos;s Delightful Developments. All rights reserved.
                 </p>
-                <p className="text-ddd-teal-600/80">
+
+                {/* Privacy Link */}
+                <Link
+                    href="/privacy"
+                    className="text-xs text-amber-50/60 hover:text-ddd-teal underline decoration-amber-50/30 underline-offset-4 transition"
+                >
+                    Privacy Policy
+                </Link>
+
+                <p className="text-sm text-teal-400/80">
                     Built with love, integrity, and family values.
                 </p>
             </div>
